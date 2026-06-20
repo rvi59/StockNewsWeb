@@ -1,0 +1,269 @@
+﻿@using StockNews.Web.Constants
+
+@{
+    var accessToken =
+        Context.Session.GetString(
+            SessionConstants.AccessToken);
+
+    var userRole =
+        Context.Session.GetString(
+            SessionConstants.UserRole);
+
+    var userName =
+        Context.Session.GetString(
+            SessionConstants.UserName);
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - StockNews
+    </title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css" />
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand"
+               asp-controller="Home"
+               asp-action="Index">
+
+                StockNews
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="navbarNav">
+
+                <!-- LEFT MENU -->
+
+                <ul class="navbar-nav me-auto">
+
+                    @if (!string.IsNullOrEmpty(accessToken))
+                    {
+
+                        
+
+
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                asp-controller="Home"
+                                asp-action="Index">
+
+                                    Home
+
+                                </a>
+
+                            </li>
+
+                        @if (userRole == "User")
+                        {
+
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                asp-controller="Stock"
+                                asp-action="MyStocks">
+
+                                    MyStock
+
+                                </a>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                asp-controller="Stock"
+                                asp-action="Add">
+
+                                    Add Stock
+
+                                </a>
+
+                            </li>
+                        }
+
+                        @if (userRole == "Admin")
+                        {
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+
+                                    Admin
+
+                                </a>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="Admin"
+                                           asp-action="Users">
+
+                                            Users
+
+                                        </a>
+
+                                    </li>
+
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="Admin"
+                                           asp-action="CreateStock">
+
+                                            Create Stock
+
+                                        </a>
+
+                                    </li>
+
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="Admin"
+                                           asp-action="BulkUpload">
+
+                                            Bulk Upload
+
+                                        </a>
+
+                                    </li>
+
+
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="Admin"
+                                           asp-action="Stocks">
+
+                                            Stocks
+
+                                        </a>
+
+                                    </li>
+
+                                </ul>
+
+                            </li>
+                        }
+                    }
+
+                </ul>
+
+                <!-- RIGHT MENU -->
+
+                <ul class="navbar-nav">
+
+                    @if (!string.IsNullOrEmpty(accessToken))
+                    {
+                        <li class="nav-item">
+
+                            <span class="navbar-text text-white me-3">
+
+                                Welcome, @userName
+
+                            </span>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link style="margin-top: -10px;"
+                               asp-controller="Account"
+                               asp-action="Logout">
+
+                                Logout
+
+                            </a>
+
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Account"
+                               asp-action="Login">
+
+                                Login
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Account"
+                               asp-action="Register">
+
+                                Register
+
+                            </a>
+
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="container mt-4">
+
+        @RenderBody()
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts",required: false)
+
+</body>
+
+</html>

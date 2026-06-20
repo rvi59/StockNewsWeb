@@ -1,0 +1,103 @@
+﻿@model List<StockNews.Web.Models.Admin.StockListViewModel>
+
+<h2 class="mb-4">
+    Stocks
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table id="stocksTable"
+       class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Symbol</th>
+
+            <th>Company Name</th>
+
+           
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var stock in Model)
+        {
+            <tr>
+
+                <td>@stock.Symbol</td>
+
+                <td>@stock.CompanyName</td>
+
+
+                <td>
+
+                    <a asp-action="EditStock"
+                       asp-route-stockId="@stock.Id"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <form asp-action="DeleteStock"
+                          method="post"
+                          class="d-inline">
+
+                        <input type="hidden"
+                               name="stockId"
+                               value="@stock.Id" />
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this stock?')">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+@section Scripts {
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#stocksTable').DataTable();
+
+        });
+
+    </script>
+}

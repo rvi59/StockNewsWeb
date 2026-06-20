@@ -1,0 +1,54 @@
+﻿@model List<StockNews.Web.ViewModels.Home.HomeStockCardViewModel>
+
+<h2 class="mb-4">
+    Stock Market
+</h2>
+
+<div class="row">
+
+    @foreach (var stock in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        @stock.CompanyName
+                    </h5>
+
+                    <h6 class="text-muted">
+                        @stock.Symbol
+                    </h6>
+
+                    <hr />
+
+                    <p>
+                        <strong>NSE:</strong>
+                        ₹ @stock.NSEPrice
+                    </p>
+
+                    <p>
+                        <strong>BSE:</strong>
+                        ₹ @stock.BSEPrice
+                    </p>
+
+                    <a asp-controller="Stock"
+                       asp-action="Details"
+                       asp-route-symbol="@stock.Symbol"
+                       asp-route-companyName="@stock.CompanyName"
+                       class="btn btn-primary">
+
+                        View News
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

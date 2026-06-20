@@ -1,0 +1,109 @@
+﻿@model List<StockNews.Web.Models.Admin.UserListViewModel>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2 class="mb-4">
+    Users
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Role</th>
+
+            <th>Status</th>
+
+            <th>Created</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var user in Model)
+        {
+            <tr>
+
+                <td>@user.FullName</td>
+
+                <td>@user.Email</td>
+
+                <td>@user.Role</td>
+
+                <td>
+                    @(user.IsDisabled
+                                    ? "Disabled"
+                                    : "Active")
+            </td>
+
+                <td>
+                    @user.CreatedDate.ToString("dd MMM yyyy")
+                </td>
+
+                <td>
+
+                @if (!string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <form asp-action="ToggleUserStatus"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="userId"
+                                   value="@user.Id" />
+
+                            @if (user.IsDisabled)
+                            {
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+
+                                    Enable
+
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+
+                                    Disable
+
+                                </button>
+                            }
+
+                        </form>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

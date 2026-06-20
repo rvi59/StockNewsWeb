@@ -1,0 +1,90 @@
+﻿@model List<StockNews.Web.Models.UserStock.UserStockModel>
+
+@{
+    ViewData["Title"] = "My Stocks";
+}
+
+<h2 class="mb-4">
+    My Stocks
+</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (Model.Any())
+{
+    <div class="row">
+
+        @foreach (var stock in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @stock.CompanyName
+                        </h5>
+
+                        <h6 class="text-muted">
+                            @stock.Symbol
+                        </h6>
+
+                        <hr />
+
+                        <a asp-controller="Stock"
+                           asp-action="Details"
+                           asp-route-symbol="@stock.Symbol"
+                           asp-route-companyName="@stock.CompanyName"
+                           class="btn btn-primary btn-sm">
+
+                            View Details
+
+                        </a>
+
+                        <form asp-action="Remove"
+                              method="post"
+                              class="d-inline">
+
+                            <input type="hidden"
+                                   name="userStockId"
+                                   value="@stock.UserStockId"  />
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+
+                                Remove
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+
+        No stocks added yet.
+
+    </div>
+}

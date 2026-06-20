@@ -1,0 +1,182 @@
+﻿@model StockNews.Web.Models.Admin.EditStockViewModel
+
+@{
+    ViewData["Title"] = "Edit Stock";
+}
+
+<h2 class="mb-4">
+    Edit Stock
+</h2>
+
+<form asp-action="EditStock"
+      method="post">
+
+    <input asp-for="Id"
+           type="hidden" />
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="mb-3">
+
+                <label asp-for="Symbol"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Symbol"
+                       class="form-control" />
+
+                <span asp-validation-for="Symbol"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="mb-3">
+
+                <label asp-for="CompanyName"
+                       class="form-label">
+                </label>
+
+                <input asp-for="CompanyName"
+                       class="form-control" />
+
+                <span asp-validation-for="CompanyName"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="mb-3">
+
+                <label asp-for="Series"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Series"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="mb-3">
+
+                <label asp-for="ISINNumber"
+                       class="form-label">
+                </label>
+
+                <input asp-for="ISINNumber"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="mb-3">
+
+                <label asp-for="FaceValue"
+                       class="form-label">
+                </label>
+
+                <input asp-for="FaceValue"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="mb-3">
+
+                <label asp-for="PaidUpValue"
+                       class="form-label">
+                </label>
+
+                <input asp-for="PaidUpValue"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="mb-3">
+
+                <label asp-for="MarketLot"
+                       class="form-label">
+                </label>
+
+                <input asp-for="MarketLot"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="mb-3">
+
+                <label asp-for="DateOfListing"
+                       class="form-label">
+                </label>
+
+                <input asp-for="DateOfListing"
+                       type="date"
+                       value="@Model.DateOfListing?.ToString("yyyy-MM-dd")"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Save Changes
+
+        </button>
+
+        <a asp-action="Stocks"
+           class="btn btn-secondary">
+
+            Cancel
+
+        </a>
+
+    </div>
+
+</form>
+
